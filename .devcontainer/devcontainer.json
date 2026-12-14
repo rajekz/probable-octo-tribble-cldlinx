@@ -2,8 +2,18 @@
   "name": "Cloud PC",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "vncPort": "5901",
+      "webPort": "6080"
+    }
   },
   "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Cloud Desktop",
+      "onAutoForward": "openBrowser"
+    }
+  },
   "hostRequirements": { "cpus": 4 }
 }
